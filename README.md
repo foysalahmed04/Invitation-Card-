@@ -1,34 +1,65 @@
-# Faysal & Afsara Wedding Invitation
+﻿# Faysal & Afsara — Digital Wedding Invitation
 
-A responsive, static wedding invitation website.
+A premium, single-page digital wedding invitation website (static HTML/CSS/Vanilla JS) for:
+
+- **Groom:** Faysal Ahmed Adnan
+- **Bride:** Afsara Jahan Jarifa
+- **Date:** 15 January 2027
+- **Departure:** 11:00 AM
+- **Ceremony:** After Arrival
+- **Venue:** Bamongaw, Rajabari, Sreepur, Gazipur, Bangladesh
 
 ## Features
-- Welcome screen and guest-name popup
-- Personalized invitation card
-- Guest name stored in the URL query string
-- Download invitation as PNG
-- Native mobile share / copy invitation message
-- Responsive layout
+
+- Royal Mughal-inspired welcome screen with elegant typography and ornamentation
+- **Open Invitation** flow with smooth center-split curtain reveal animation
+- Guest name personalization (modal with validation, session/URL-based — no database)
+- Main invitation card rendered over the original `wedding-card-art.png` artwork (artwork kept unchanged)
+- **Download Invitation** as a high-quality PNG (personalized with guest name) via `html2canvas`
+- **Share Invitation** using the Web Share API with clipboard/prompt fallback
+- **Back to Home** to reset and replay the experience
+- Fully responsive (mobile, tablet, desktop) and print-friendly
+- Respects `prefers-reduced-motion`
+
+## Project structure
+
+```
+wedding-invitation/
+  index.html            # The complete site (HTML + CSS + JS)
+  wedding-card-art.png  # Original wedding card artwork (DO NOT replace)
+  vercel.json           # Static hosting config
+  README.md
+```
 
 ## Run locally
-Open `index.html` in a browser. For best results, use VS Code with the Live Server extension.
 
-## Deploy to Vercel
-1. Extract this ZIP file.
-2. Create a GitHub repository and upload `index.html`.
-3. In Vercel, choose **Add New → Project** and import the repository.
-4. Framework Preset: **Other**.
-5. Build Command: leave empty.
-6. Output Directory: `.` (or leave default if Vercel detects static files).
-7. Click **Deploy**.
+Just open `index.html` in a browser. For best results (and to avoid any local file restrictions), serve it with a tiny static server:
 
-You can also deploy the folder using Vercel CLI.
+```bash
+# Python
+python -m http.server 8000
 
-## Important limitations in this first version
-- Guest names are not stored in a central database.
-- RSVP responses and an admin guest list are not included yet.
-- The share button shares the current invitation URL/message. The receiver may still be asked to enter their own name unless the shared URL contains `?guest=Name`.
-- PNG export uses html2canvas from a CDN, so an internet connection is needed for that library and the web fonts.
+# Node (npx)
+npx serve .
+```
 
-## Update wedding details
-Edit the text in `index.html`. Search for the names, date, departure time and venue.
+Then visit `http://localhost:8000`.
+
+## Deploy
+
+### Vercel
+1. Push this folder to a GitHub repository.
+2. Import the repo in [Vercel](https://vercel.com/new).
+3. Framework preset: **Other** (static). No build command needed. Output directory: `.`
+4. Deploy.
+
+### GitHub Pages
+1. Push to GitHub.
+2. In repo **Settings → Pages**, set source to the main branch (root).
+3. Your site will be published at the provided GitHub Pages URL.
+
+## Notes
+
+- The guest name is read from the `?guest=` URL parameter, so shared links open the personalized card directly.
+- No data is stored on any server.
+- The original `wedding-card-art.png` is used as-is and must remain in the same folder as `index.html`.
