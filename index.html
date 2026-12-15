@@ -77,22 +77,23 @@
       z-index: 1;
     }
     .welcome-shell {
-      width: min(100%, 760px);
+      width: min(100%, 780px);
       position: relative;
     }
     .welcome {
       position: relative;
       overflow: hidden;
-      min-height: min(860px, calc(100vh - 56px));
-      padding: 64px 34px 52px;
+      min-height: min(880px, calc(100vh - 56px));
+      padding: 72px 40px 58px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
       background:
-        radial-gradient(ellipse 70% 45% at 50% 18%, rgba(255,255,255,.98) 0%, rgba(255,255,255,0) 70%),
-        linear-gradient(180deg, #fffaf1 0%, #f7eedb 48%, #efe2c6 100%);
+        radial-gradient(ellipse 75% 40% at 50% 16%, rgba(255,255,255,.98) 0%, rgba(255,255,255,0) 72%),
+        radial-gradient(ellipse 60% 35% at 50% 85%, rgba(227,201,138,.18), transparent 70%),
+        linear-gradient(180deg, #fffaf1 0%, #f7eedb 45%, #efe1c4 100%);
       border: 1px solid #caa968;
       border-radius: 4px;
       box-shadow: var(--shadow), inset 0 0 0 1px rgba(255,255,255,.75);
@@ -102,7 +103,7 @@
       content: "";
       position: absolute;
       inset: 14px;
-      border: 1px solid rgba(184,146,82,.7);
+      border: 1px solid rgba(184,146,82,.72);
       pointer-events: none;
       z-index: 2;
     }
@@ -114,12 +115,12 @@
     .arch-watermark {
       position: absolute;
       top: 50%; left: 50%;
-      transform: translate(-50%, -52%);
-      width: min(78%, 520px);
-      height: 78%;
-      border: 1px solid rgba(184,146,82,.13);
+      transform: translate(-50%, -51%);
+      width: min(76%, 520px);
+      height: 76%;
+      border: 1px solid rgba(184,146,82,.16);
       border-radius: 999px 999px 10px 10px;
-      background: linear-gradient(180deg, rgba(255,255,255,.35), rgba(227,201,138,.06));
+      background: linear-gradient(180deg, rgba(255,255,255,.38), rgba(227,201,138,.05));
       pointer-events: none;
       z-index: 0;
     }
@@ -127,30 +128,65 @@
       content: "";
       position: absolute;
       top: 18px; left: 18px; right: 18px; bottom: 18px;
-      border: 1px solid rgba(184,146,82,.10);
+      border: 1px solid rgba(184,146,82,.11);
       border-radius: 999px 999px 8px 8px;
     }
+    .arch-watermark::after {
+      content: "";
+      position: absolute;
+      top: -1px; left: 50%;
+      transform: translateX(-50%);
+      width: 56%;
+      height: 28%;
+      border: 1px solid rgba(184,146,82,.10);
+      border-bottom: none;
+      border-radius: 999px 999px 0 0;
+    }
+    .arch-topper {
+      position: absolute;
+      top: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(56%, 360px);
+      color: #c39b58;
+      z-index: 3;
+      pointer-events: none;
+      opacity: .95;
+      filter: drop-shadow(0 4px 10px rgba(184,146,82,.12));
+    }
+    .arch-topper svg { width: 100%; height: auto; display: block; }
+    .arch-base {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(50%, 320px);
+      z-index: 3;
+      pointer-events: none;
+      opacity: .9;
+    }
+    .arch-base svg { width: 100%; height: auto; display: block; }
     /* corner ornaments */
     .corner {
       position: absolute;
-      width: 78px;
-      height: 78px;
+      width: 84px;
+      height: 84px;
       color: #b99154;
-      opacity: .75;
+      opacity: .78;
       z-index: 3;
       pointer-events: none;
     }
     .corner svg { width: 100%; height: 100%; display: block; }
-    .corner.tl { top: 28px; left: 28px; }
-    .corner.tr { top: 28px; right: 28px; transform: scaleX(-1); }
-    .corner.bl { bottom: 28px; left: 28px; transform: scaleY(-1); }
-    .corner.br { bottom: 28px; right: 28px; transform: scale(-1,-1); }
+    .corner.tl { top: 30px; left: 30px; }
+    .corner.tr { top: 30px; right: 30px; transform: scaleX(-1); }
+    .corner.bl { bottom: 30px; left: 30px; transform: scaleY(-1); }
+    .corner.br { bottom: 30px; right: 30px; transform: scale(-1,-1); }
 
     .welcome-content {
       position: relative;
       z-index: 4;
       max-width: 560px;
-      padding: 10px 10px;
+      padding: 20px 10px 10px;
       animation: contentReveal 1.2s ease both;
     }
     @keyframes contentReveal {
@@ -158,19 +194,20 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .bismillah {
-      font-size: clamp(24px, 4.8vw, 34px);
+      font-size: clamp(26px, 4.8vw, 36px);
       line-height: 1.5;
-      color: #7a5830;
+      color: #76542a;
       margin: 0 0 18px;
       letter-spacing: .2px;
+      text-shadow: 0 1px 0 rgba(255,255,255,.8);
     }
     .eyebrow {
       font-family: "Montserrat", sans-serif;
       font-size: 10px;
       font-weight: 600;
-      letter-spacing: 4px;
+      letter-spacing: 4.5px;
       text-transform: uppercase;
-      color: #947040;
+      color: #8f6a3a;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -180,7 +217,7 @@
     .eyebrow::before, .eyebrow::after {
       content: "";
       height: 1px;
-      width: 42px;
+      width: 46px;
       background: linear-gradient(90deg, transparent, #c7a15a);
       flex: 0 0 auto;
     }
@@ -189,31 +226,31 @@
     .welcome-title {
       font-family: "Cinzel Decorative", "Cinzel", serif;
       font-weight: 400;
-      font-size: clamp(30px, 6.2vw, 52px);
-      line-height: 1.18;
+      font-size: clamp(34px, 6.4vw, 56px);
+      line-height: 1.14;
       letter-spacing: 1.5px;
-      color: #65431f;
+      color: #5f3d1b;
       margin: 0;
-      text-shadow: 0 1px 0 rgba(255,255,255,.9);
+      text-shadow: 0 1px 0 rgba(255,255,255,.9), 0 8px 24px rgba(120,78,30,.06);
     }
     .welcome-title .name-line { display: block; }
     .welcome-title .ampersand {
       display: block;
       font-family: "Great Vibes", cursive;
-      font-size: clamp(42px, 8vw, 64px);
-      line-height: 1.1;
-      color: #b58a47;
-      margin: 6px 0 2px;
+      font-size: clamp(46px, 8.5vw, 72px);
+      line-height: 0.95;
+      color: #bd8e45;
+      margin: 10px 0 4px;
       font-weight: 400;
       letter-spacing: 0;
       text-transform: none;
     }
     .welcome-sub {
       font-family: "Great Vibes", cursive;
-      font-size: clamp(34px, 6.8vw, 50px);
-      color: #7d5a2f;
+      font-size: clamp(40px, 7.2vw, 58px);
+      color: #7a562d;
       margin: 10px 0 0;
-      line-height: 1.2;
+      line-height: 1.15;
       font-weight: 400;
     }
     .ornament-divider {
@@ -223,7 +260,7 @@
       gap: 12px;
       margin: 26px auto 18px;
       color: #b99255;
-      width: min(320px, 90%);
+      width: min(340px, 90%);
     }
     .ornament-divider .line {
       flex: 1;
@@ -244,49 +281,49 @@
     }
     .date-display {
       font-family: "Cinzel", serif;
-      font-size: clamp(15px, 2.8vw, 20px);
+      font-size: clamp(16px, 2.8vw, 21px);
       font-weight: 600;
-      letter-spacing: 4px;
-      color: #7a5528;
+      letter-spacing: 4.5px;
+      color: #744f25;
       margin: 0;
       text-transform: uppercase;
     }
     .venue-line {
       font-family: "Montserrat", sans-serif;
       font-size: 10px;
-      letter-spacing: 2.6px;
+      letter-spacing: 2.8px;
       text-transform: uppercase;
-      color: #8a6d4a;
-      margin: 12px 0 0;
-      line-height: 1.8;
+      color: #856846;
+      margin: 14px 0 0;
+      line-height: 1.9;
     }
     .intro {
       font-size: clamp(18px, 3.2vw,22px);
       line-height: 1.75;
       color: #6a543c;
-      max-width: 430px;
+      max-width: 440px;
       margin: 26px auto 30px;
     }
-    .cta-wrap { margin-top: 6px; }
+    .cta-wrap { margin-top: 8px; }
     .primary-btn {
       appearance: none;
       border: 1px solid rgba(255,244,214,.85);
       border-radius: 999px;
-      padding: 16px 38px;
-      background: linear-gradient(135deg, #8a632e 0%, #cda65d 35%, #e4c77a 50%, #b88945 72%, #8f6832 100%);
+      padding: 17px 40px;
+      background: linear-gradient(135deg, #855d2a 0%, #cda65d 32%, #e7cc81 50%, #bc8b46 72%, #8a622f 100%);
       background-size: 180% 180%;
       color: #fffaf1;
       font-family: "Cinzel", serif;
       font-size: 12px;
       font-weight: 600;
-      letter-spacing: 2.2px;
+      letter-spacing: 2.4px;
       text-transform: uppercase;
       cursor: pointer;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 10px 28px rgba(121, 84, 36, .32), inset 0 1px 0 rgba(255,255,255,.5);
+      box-shadow: 0 10px 28px rgba(121, 84, 36, .32), inset 0 1px 0 rgba(255,255,255,.55);
       transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
-      min-width: 220px;
+      min-width: 230px;
     }
     .primary-btn::before {
       content: "";
@@ -318,24 +355,29 @@
       text-transform: uppercase;
       color: #957a57;
     }
-    /* ============ CURTAIN OVERLAY ============ */
+    /* ============ CURTAIN OVERLAY (initial landing animation) ============ */
     .curtain-stage {
       position: fixed;
       inset: 0;
-      z-index: 50;
-      display: none;
-      pointer-events: none;
+      z-index: 120;
+      display: flex;
+      pointer-events: auto; /* prevent seeing/interacting with page before reveal */
       overflow: hidden;
-      background: radial-gradient(ellipse at 50% 40%, rgba(74,44,24,.18), rgba(35,18,10,.45));
+      background: #2a1714; /* solid while closed so nothing peeks through */
     }
-    .curtain-stage.active { display: flex; }
-    .curtain-stage.opening { background: transparent; transition: background 1.6s ease .6s; }
+    .curtain-stage.opening {
+      background: transparent;
+      transition: background 1.8s ease .8s;
+      pointer-events: none;
+    }
+    .curtain-stage.hidden { display: none !important; }
     .curtain-panel {
       position: relative;
       width: 50%;
       height: 100%;
       flex: 0 0 50%;
       background:
+        linear-gradient(180deg, rgba(212,170,90,.10) 0%, rgba(0,0,0,0) 18%, rgba(0,0,0,0) 82%, rgba(0,0,0,.18) 100%),
         linear-gradient(90deg,
           #2a1216 0%,
           #4d2026 6%,
@@ -354,6 +396,16 @@
       transform: translateX(0);
       will-change: transform;
       overflow: hidden;
+    }
+    /* subtle gold embroidery sheen */
+    .curtain-sheen {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 35% at 50% 110%, rgba(212,170,90,.18), transparent 70%),
+        radial-gradient(ellipse 40% 20% at 30% 10%, rgba(255,225,160,.08), transparent 70%);
+      pointer-events: none;
+      z-index: 1;
     }
     .curtain-panel.right { transform: scaleX(-1); }
     /* fabric folds */
@@ -947,24 +999,27 @@
 
     /* ============ RESPONSIVE ============ */
     @media (max-width: 680px) {
-      .welcome { min-height: min(800px, calc(100svh - 40px)); padding: 56px 24px 44px; }
-      .corner { width: 58px; height: 58px; }
+      .welcome { min-height: min(800px, calc(100svh - 40px)); padding: 66px 24px 48px; }
+      .corner { width: 62px; height: 62px; }
       .corner.tl { top: 24px; left: 24px; }
       .corner.tr { top: 24px; right: 24px; }
       .corner.bl { bottom: 24px; left: 24px; }
       .corner.br { bottom: 24px; right: 24px; }
       .arch-watermark { width: 84%; }
+      .arch-topper { width: min(68%, 320px); top: 28px; }
     }
     @media (max-width: 520px) {
       .screen { padding: 16px 12px; }
-      .welcome { padding: 52px 20px 40px; min-height: min(760px, calc(100svh - 28px)); }
+      .welcome { padding: 60px 20px 44px; min-height: min(760px, calc(100svh - 28px)); }
       .welcome::before { inset: 10px; }
       .welcome::after { inset: 17px; }
-      .corner { width: 46px; height: 46px; }
+      .corner { width: 48px; height: 48px; }
       .corner.tl { top: 20px; left: 20px; }
       .corner.tr { top: 20px; right: 20px; }
       .corner.bl { bottom: 20px; left: 20px; }
       .corner.br { bottom: 20px; right: 20px; }
+      .arch-topper { width: 74%; top: 22px; }
+      .arch-base { width: 62%; bottom: 22px; }
       .intro { font-size: 18px; line-height: 1.7; margin: 22px auto 26px; }
       .primary-btn { width: 100%; max-width: 300px; padding: 15px 28px; }
       .modal { padding: 32px 22px 26px; }
@@ -1014,6 +1069,25 @@
     <div class="welcome-shell">
       <section class="welcome">
         <div class="arch-watermark" aria-hidden="true"></div>
+        <div class="arch-topper" aria-hidden="true">
+          <svg viewBox="0 0 420 120" xmlns="http://www.w3.org/2000/svg" fill="none">
+            <path d="M210 12 C150 12 108 46 72 74 C46 94 24 100 8 102" stroke="#C9A45D" stroke-width="1.2"/>
+            <path d="M210 12 C270 12 312 46 348 74 C374 94 396 100 412 102" stroke="#C9A45D" stroke-width="1.2"/>
+            <path d="M210 24 C158 24 122 54 90 78 C66 96 44 104 18 108" stroke="#C9A45D" stroke-width="0.8" opacity=".55"/>
+            <path d="M210 24 C262 24 298 54 330 78 C354 96 376 104 402 108" stroke="#C9A45D" stroke-width="0.8" opacity=".55"/>
+            <circle cx="210" cy="12" r="3.5" fill="#D9B86A"/>
+            <circle cx="210" cy="12" r="7" stroke="#C9A45D" stroke-width="0.8" opacity=".7"/>
+            <path d="M210 2 L213 8 L210 14 L207 8 Z" fill="#D9B86A" opacity=".9"/>
+            <path d="M118 56 C128 48 140 48 150 56 C140 60 128 60 118 56 Z" fill="#D9B86A" opacity=".35"/>
+            <path d="M302 56 C292 48 280 48 270 56 C280 60 292 60 302 56 Z" fill="#D9B86A" opacity=".35"/>
+            <path d="M92 76 C92 66 102 60 110 66 C106 74 98 78 92 76 Z" fill="#C9A45D" opacity=".28"/>
+            <path d="M328 76 C328 66 318 60 310 66 C314 74 322 78 328 76 Z" fill="#C9A45D" opacity=".28"/>
+            <circle cx="150" cy="56" r="2" fill="#D9B86A" opacity=".7"/>
+            <circle cx="270" cy="56" r="2" fill="#D9B86A" opacity=".7"/>
+            <circle cx="110" cy="72" r="1.8" fill="#D9B86A" opacity=".6"/>
+            <circle cx="310" cy="72" r="1.8" fill="#D9B86A" opacity=".6"/>
+          </svg>
+        </div>
 
         <!-- Corner ornaments -->
         <span class="corner tl" aria-hidden="true">
@@ -1101,12 +1175,24 @@
           </div>
           <p class="small-note">With the blessings of Allah</p>
         </div>
+
+        <div class="arch-base" aria-hidden="true">
+          <svg viewBox="0 0 420 60" xmlns="http://www.w3.org/2000/svg" fill="none">
+            <path d="M20 10 C60 10 90 30 130 40 C170 50 250 50 290 40 C330 30 360 10 400 10" stroke="#C9A45D" stroke-width="1" opacity=".7"/>
+            <path d="M60 24 C100 24 130 38 170 44 C210 50 250 44 290 38 C330 32 360 24 380 24" stroke="#C9A45D" stroke-width="0.8" opacity=".4"/>
+            <circle cx="210" cy="46" r="3" fill="#D9B86A" opacity=".75"/>
+            <circle cx="170" cy="44" r="1.6" fill="#D9B86A" opacity=".5"/>
+            <circle cx="250" cy="44" r="1.6" fill="#D9B86A" opacity=".5"/>
+          </svg>
+        </div>
       </section>
     </div>
   </main>
+
   <!-- ==================== CURTAIN ANIMATION ==================== -->
   <div class="curtain-stage" id="curtainStage" aria-hidden="true">
     <div class="curtain-panel left">
+      <div class="curtain-sheen"></div>
       <div class="curtain-swag"></div>
       <div class="curtain-edge"></div>
       <div class="curtain-tassel">
@@ -1115,6 +1201,7 @@
       </div>
     </div>
     <div class="curtain-panel right">
+      <div class="curtain-sheen"></div>
       <div class="curtain-swag"></div>
       <div class="curtain-edge"></div>
       <div class="curtain-tassel">
@@ -1284,8 +1371,6 @@
         }, 3500);
       }
 
-      function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
-
       function prefersReducedMotion() {
         return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       }
@@ -1297,7 +1382,6 @@
         nameModal.setAttribute('aria-hidden', 'false');
         nameError.textContent = '';
         guestNameInput.classList.remove('has-error');
-        // Focus after transition paints
         requestAnimationFrame(function () {
           guestNameInput.focus({ preventScroll: true });
         });
@@ -1330,8 +1414,7 @@
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
 
-
-
+      // ---------- Reveal ----------
       function revealCard(name) {
         guestNameDisplay.textContent = name;
         welcomeScreen.style.display = 'none';
@@ -1342,39 +1425,8 @@
       }
 
       // ---------- Open Invitation flow ----------
-      // Flow: Click "Open Invitation" -> curtains open -> name popup appears -> submit -> reveal card
-      let curtainsOpened = false;
-
-      function openCurtainsThenModal() {
-        if (curtainsOpened) {
-          openModal();
-          return;
-        }
-        openInvitationBtn.disabled = true;
-        const reduce = prefersReducedMotion();
-        // Show curtains closed, then animate open
-        curtainStage.classList.add('active');
-        // Force reflow so the closed state paints before opening
-        void curtainStage.offsetWidth;
-        curtainStage.classList.add('opening');
-
-        const openDuration = reduce ? 100 : 2600;
-        // Show the name popup after curtains have mostly opened
-        const popupAt = reduce ? 60 : 1800;
-
-        setTimeout(function () {
-          curtainsOpened = true;
-          openModal();
-        }, popupAt);
-
-        setTimeout(function () {
-          curtainStage.classList.remove('active', 'opening');
-          openInvitationBtn.disabled = false;
-        }, openDuration);
-      }
-
       openInvitationBtn.addEventListener('click', function () {
-        openCurtainsThenModal();
+        openModal();
       });
 
       cancelModalBtn.addEventListener('click', function () {
@@ -1420,12 +1472,10 @@
         showFeedback('');
 
         try {
-          // Wait for fonts so text renders correctly
           if (document.fonts && document.fonts.ready) {
             await document.fonts.ready;
           }
 
-          // Ensure artwork image is loaded
           const art = invitationCard.querySelector('.card-art');
           if (art && !art.complete) {
             await new Promise(function (resolve, reject) {
@@ -1441,7 +1491,6 @@
             throw new Error('The image generator did not load. Please check your connection and try again.');
           }
 
-          // Render at high resolution based on the card's actual size
           const rect = invitationCard.getBoundingClientRect();
           const baseWidth = rect.width;
           const scale = Math.max(2, Math.min(3, (1600 / baseWidth)));
@@ -1501,21 +1550,16 @@
           url: shareUrl
         };
 
-        // Native share (mobile etc.)
         if (navigator.share) {
           try {
-            // Some browsers reject if url is not shareable; try with url then fallback
             await navigator.share(shareData);
             showFeedback('Invitation shared successfully.');
             return;
           } catch (err) {
-            // AbortError means user cancelled - do nothing
             if (err && err.name === 'AbortError') return;
-            // Otherwise fall through to clipboard
           }
         }
 
-        // Clipboard fallback
         const message = shareData.text + '\n\n' + shareData.url;
         try {
           await navigator.clipboard.writeText(message);
@@ -1523,7 +1567,6 @@
           return;
         } catch (e) { /* fall through */ }
 
-        // Legacy fallback
         const ta = document.createElement('textarea');
         ta.value = message;
         ta.setAttribute('readonly', '');
@@ -1539,7 +1582,6 @@
         if (copied) {
           showFeedback('Invitation link copied. You can paste it to share.');
         } else {
-          // Last resort: prompt
           window.prompt('Copy this invitation message:', message);
         }
       }
@@ -1555,32 +1597,50 @@
         guestNameInput.classList.remove('has-error');
         shareFeedback.textContent = '';
         shareFeedback.classList.remove('show');
-        // Reset curtain state so the full experience can be replayed
-        curtainsOpened = false;
-        curtainStage.classList.remove('active', 'opening');
         openInvitationBtn.disabled = false;
         updateUrl('', true);
         window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-        // Return focus to open button
         openInvitationBtn.focus({ preventScroll: true });
       });
+
       // ---------- Direct-link support ----------
       function initFromUrl() {
         const name = getGuestFromUrl();
         if (name) {
-          // Skip curtains/modal for direct personalized links
           guestNameDisplay.textContent = name;
           welcomeScreen.style.display = 'none';
           cardScreen.classList.add('show');
-          // keep the URL clean/normalized
           updateUrl(name, true);
         }
       }
 
-      // ---------- Init ----------
-      initFromUrl();
+      // ---------- Initial landing curtain (auto on every visit/reload) ----------
+      let introPlayed = false;
+      function playIntroCurtain() {
+        if (introPlayed) return;
+        introPlayed = true;
+        const reduce = prefersReducedMotion();
+        curtainStage.classList.remove('hidden');
+        // Force reflow so the closed state is painted before opening
+        void curtainStage.offsetWidth;
+        curtainStage.classList.add('opening');
 
-      // Handle browser back/forward gracefully
+        const openDuration = reduce ? 80 : 3000;
+        setTimeout(function () {
+          curtainStage.classList.add('hidden');
+          curtainStage.classList.remove('opening');
+        }, openDuration);
+      }
+
+      initFromUrl();
+      // Auto-play on every fresh page visit/reload.
+      function scheduleIntro() { setTimeout(playIntroCurtain, 350); }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', scheduleIntro, { once: true });
+      } else {
+        scheduleIntro();
+      }
+
       window.addEventListener('popstate', function () {
         const name = getGuestFromUrl();
         if (name) {
