@@ -190,7 +190,7 @@
           scale: 2, backgroundColor: '#fffaf0', useCORS: true
         });
         const link = document.createElement('a');
-        const safeName = (guestNameOnCard.textContent || 'guest').replace(/[^a-z0-9-বাংলা-_ ]/gi, '').trim().replace(/\s+/g, '-');
+        const safeName = (guestNameOnCard.textContent || 'guest').replace(/[^a-z0-9_-]/gi, '').trim();
         link.download = `Faysal-Afsara-Invitation-${safeName || 'guest'}.png`;
         link.href = canvas.toDataURL('image/png');
         link.click();
