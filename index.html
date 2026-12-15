@@ -44,34 +44,37 @@
     .secondary{border:1px solid #cdb783;background:transparent;color:#795b32;border-radius:999px;padding:12px 18px;cursor:pointer;flex:1}
     .modal .primary{flex:1}
     .error{min-height:20px;color:#a13d32;font-size:14px;margin-top:8px}
-    .card-screen{padding:24px 14px 38px}
-    .card-wrap{width:min(100%,620px);margin:0 auto}
-    .invitation{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:4/5;background:
-      radial-gradient(ellipse at 50% 38%,rgba(255,255,255,.96),rgba(255,250,240,.96) 58%,rgba(245,233,211,.98)),
-      linear-gradient(135deg,#fffdf7,#f7eddb);border:1px solid #c6a66c;
-      box-shadow:var(--shadow);padding:clamp(24px,4vw,38px) clamp(20px,4vw,34px);
-      text-align:center;display:flex;align-items:center;justify-content:center}
-    .invitation:before{content:"";position:absolute;inset:11px;border:1px solid #d8c18f;pointer-events:none;z-index:-1}
-    .invitation:after{content:"";position:absolute;inset:17px;border:1px solid #eadfc8;pointer-events:none;z-index:-1}
-    .card-flower{position:absolute;font-size:clamp(38px,8vw,62px);line-height:1;color:#c8a86d;opacity:.48;z-index:0;filter:drop-shadow(0 2px 2px #c5a15b22)}
-    .f1{top:17px;left:17px}.f2{top:17px;right:17px}.f3{bottom:17px;left:17px}.f4{bottom:17px;right:17px}
-    .arch{position:absolute;left:50%;top:25px;transform:translateX(-50%);width:76%;height:180px;border:2px solid rgba(194,157,91,.22);border-bottom:0;border-radius:180px 180px 0 0;pointer-events:none;z-index:0}
-    .card-content{position:relative;z-index:1;width:100%;max-width:520px}
-    .card-bismillah{font-size:clamp(21px,4vw,27px);color:#6f4b25;margin:0 0 10px}
-    .card-kicker{font-size:clamp(14px,2.5vw,17px);line-height:1.25;color:#6e5030;margin:0 auto 10px;max-width:420px}
-    .couple-names{font-family:"Playfair Display",serif;font-weight:600;letter-spacing:.2px;color:#68401f;font-size:clamp(25px,5.2vw,39px);line-height:1.18;margin:7px auto;overflow-wrap:anywhere;text-shadow:0 1px 0 rgba(255,255,255,.7)}
-    .card-amp{font-family:"Great Vibes",cursive;font-size:clamp(27px,4vw,36px);color:#b38a4c;line-height:1;margin:0}
-    .guest-line{margin:10px auto 5px;color:#73532e;font-size:clamp(15px,2.5vw,18px)}
-    .guest-name{font-family:"Playfair Display",serif;font-weight:700;color:#70491f;border-bottom:1px solid #c6a66c;padding:0 4px 2px}
-    .message{font-size:clamp(14px,2.5vw,17px);line-height:1.28;max-width:470px;margin:7px auto 10px;color:#60452d}
-    .card-date{font-family:"Playfair Display",serif;font-weight:600;font-size:clamp(22px,4.5vw,30px);color:#80592d;margin:8px 0}
-    .details{display:flex;justify-content:center;gap:clamp(12px,4vw,34px);border-top:1px solid #d8c18f;border-bottom:1px solid #d8c18f;padding:8px 4px;margin:8px 0}
-    .detail{font-size:clamp(13px,2.3vw,16px);line-height:1.25;margin:2px 0;color:#60452d;flex:1}
-    .detail strong{color:#805b2e;font-weight:700;display:block;margin-bottom:2px}
-    .venue-label{font-family:"Playfair Display",serif;letter-spacing:2px;color:#98733b;font-size:12px;margin-top:9px}
-    .venue{font-size:clamp(15px,2.7vw,19px);line-height:1.2;margin:4px 0 7px}
-    .dua{font-size:clamp(17px,3vw,21px);color:#704b26;margin:7px 0 2px}
-    .dua-translation{font-size:clamp(12px,2vw,14px);color:#826b4b}
+    .card-screen{padding:22px 12px 34px}
+    .card-wrap{width:min(100%,500px);margin:0 auto}
+    .invitation{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:9/16;
+      background:#fff8eb;border:1px solid #c6a66c;box-shadow:var(--shadow);
+      padding:0;text-align:center}
+    .card-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+    .card-content{position:absolute;z-index:1;left:13%;top:13%;width:74%;height:53%;
+      display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+      color:#594027;text-align:center}
+    .card-bismillah{font-size:clamp(17px,3.2vw,23px);color:#65451f;margin:0 0 9px;line-height:1.25}
+    .card-kicker{font-size:clamp(11px,2vw,14px);line-height:1.28;color:#66513b;margin:0 auto 9px;max-width:100%}
+    .couple-names{font-family:"Playfair Display",serif;font-weight:600;letter-spacing:.1px;
+      color:#5a351d;font-size:clamp(21px,4.6vw,31px);line-height:1.15;margin:4px auto;
+      overflow-wrap:anywhere;text-shadow:0 1px 0 rgba(255,255,255,.85)}
+    .card-amp{font-family:"Cormorant Garamond",serif;font-size:clamp(19px,3.4vw,25px);
+      font-weight:600;color:#a77e3d;line-height:1;margin:1px 0}
+    .guest-line{margin:9px auto 4px;color:#62472d;font-size:clamp(13px,2.2vw,16px)}
+    .guest-name{font-family:"Playfair Display",serif;font-weight:700;color:#593819;
+      border-bottom:1px solid #c6a66c;padding:0 3px 1px}
+    .message{font-size:clamp(11px,1.9vw,13px);line-height:1.25;max-width:100%;
+      margin:4px auto 8px;color:#624d38}
+    .card-date{font-family:"Playfair Display",serif;font-weight:600;
+      font-size:clamp(18px,3.6vw,25px);color:#78542b;margin:5px 0 7px}
+    .details{display:flex;justify-content:center;gap:10px;width:100%;
+      border-top:1px solid rgba(170,133,72,.55);border-bottom:1px solid rgba(170,133,72,.55);
+      padding:6px 0;margin:4px 0}
+    .detail{font-size:clamp(10px,1.8vw,13px);line-height:1.2;margin:0;color:#5f4934;flex:1}
+    .detail strong{color:#704d27;font-weight:700;display:block;margin-bottom:2px}
+    .venue-label{font-family:"Playfair Display",serif;letter-spacing:1.8px;
+      color:#8b6938;font-size:clamp(9px,1.6vw,11px);margin-top:6px}
+    .venue{font-size:clamp(12px,2.1vw,15px);line-height:1.18;margin:3px 0 0;color:#5f4934}
     .card-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0}
     .card-actions button{font-family:"Playfair Display",serif;font-size:15px}
     .footer-note{text-align:center;color:#8b7555;font-size:14px;margin:14px 0}
@@ -122,26 +125,22 @@
   <main id="cardScreen" class="card-screen hidden">
     <div class="card-wrap">
       <article id="invitationCard" class="invitation">
-        <span class="card-flower f1">❀</span><span class="card-flower f2">❀</span>
-        <span class="card-flower f3">❀</span><span class="card-flower f4">❀</span>
-        <div class="arch"></div>
+        <img class="card-art" src="wedding-card-art.png" alt="Floral ivory and gold wedding invitation artwork with an ornate arch and a bride and groom illustration">
         <div class="card-content">
           <div class="card-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
           <p class="card-kicker">With the blessings of Allah,<br>we are delighted to invite you to the Nikah ceremony of</p>
           <div class="couple-names">Faysal Ahmed Adnan</div>
-          <div class="card-amp">&</div>
+          <div class="card-amp">&amp;</div>
           <div class="couple-names">Afsara Jahan Jarifa</div>
           <p class="guest-line">Dear <span class="guest-name" id="guestNameOnCard">Guest Name</span>,</p>
           <p class="message">We would love for you to join us as we begin a beautiful new chapter. Your presence and blessings will make our day even more special.</p>
           <div class="card-date">15 January 2027</div>
           <div class="details">
-            <p class="detail"><strong>Groom's Party Departure</strong>11:00 AM</p>
+            <p class="detail"><strong>Groom's Party</strong>Departure 11:00 AM</p>
             <p class="detail"><strong>Wedding Ceremony</strong>After Arrival</p>
           </div>
           <div class="venue-label">VENUE</div>
-          <p class="venue">Bamongaw, Rajabari,<br>Sreepur, Gazipur, Bangladesh</p>
-          <div class="dua">بارك الله لهما وبارك عليهما وجمع بينهما في خير</div>
-          <div class="dua-translation">May Allah bless the couple and unite them in goodness.</div>
+          <p class="venue">Bamongaw, Rajabari,<br>Sreepur, Gazipur</p>
         </div>
       </article>
       <div class="card-actions">
@@ -196,8 +195,15 @@
       button.textContent = 'Preparing...';
       try {
         if (!window.html2canvas) throw new Error('Card image library did not load. Please check your internet connection.');
+        const cardImage = document.querySelector('.card-art');
+        if (cardImage && !cardImage.complete) {
+          await new Promise((resolve, reject) => {
+            cardImage.onload = resolve;
+            cardImage.onerror = () => reject(new Error('The invitation artwork could not be loaded.'));
+          });
+        }
         const canvas = await html2canvas(document.getElementById('invitationCard'), {
-          scale: 2, backgroundColor: '#fffaf0', useCORS: true
+          scale: 2, backgroundColor: '#fff8eb', useCORS: true
         });
         const link = document.createElement('a');
         const safeName = (guestNameOnCard.textContent || 'guest').replace(/[^a-z0-9_-]/gi, '').trim();
