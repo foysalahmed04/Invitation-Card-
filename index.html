@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7efdf" />
+  <meta name="description" content="A special wedding invitation from Faysal Ahmed Adnan and Afsara Jahan Jarifa." />
+  <title>Wedding Invitation | Faysal & Afsara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream:#f8f1e5; --ivory:#fffaf0; --gold:#c5a15b; --gold-dark:#92703b;
+      --brown:#51351f; --muted:#806747; --shadow:0 18px 55px rgba(94,65,28,.15);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(circle at 50% 20%,#fffdf8,#f0e4ce 75%);color:var(--brown);font-family:"Cormorant Garamond",serif;min-height:100vh}
+    button,input{font:inherit}
+    .screen{min-height:100vh;display:grid;place-items:center;padding:24px}
+    .welcome{width:min(100%,520px);min-height:min(780px,calc(100vh - 48px));position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 28px;background:linear-gradient(145deg,rgba(255,252,244,.96),rgba(244,231,207,.94));border:1px solid #d6bd88;border-radius:10px;box-shadow:var(--shadow)}
+    .welcome:before,.welcome:after{content:"";position:absolute;inset:13px;border:1px solid rgba(184,145,76,.65);pointer-events:none}
+    .welcome:after{inset:20px;border-color:rgba(184,145,76,.22)}
+    .corner{position:absolute;font-size:clamp(48px,12vw,76px);color:#c6a66e;opacity:.58;line-height:1}
+    .tl{top:28px;left:24px}.tr{top:28px;right:24px}.bl{bottom:28px;left:24px}.br{bottom:28px;right:24px}
+    .welcome-content{position:relative;z-index:1}
+    .bismillah{font-size:27px;color:#805b2d;margin-bottom:30px}
+    .eyebrow{letter-spacing:3px;text-transform:uppercase;color:var(--gold-dark);font-size:13px}
+    h1{font-family:"Playfair Display",serif;font-weight:500;font-size:clamp(34px,8vw,48px);line-height:1.15;margin:16px 0;color:#75512d}
+    .amp{font-family:"Great Vibes",cursive;font-size:42px;color:var(--gold-dark);margin:0}
+    .date{font-family:"Playfair Display",serif;color:#98733b;font-size:20px;margin:24px 0 8px}
+    .intro{font-size:20px;line-height:1.45;color:#755b3c;max-width:360px;margin:14px auto 26px}
+    .primary{border:0;border-radius:999px;padding:14px 30px;background:linear-gradient(135deg,#d9bd7d,#a77d3d);color:#fffdf8;box-shadow:0 8px 20px #a77d3d44;cursor:pointer;font-family:"Playfair Display",serif;font-size:16px;transition:.2s}
+    .primary:hover{transform:translateY(-2px);filter:brightness(1.04)}
+    .small-note{font-size:14px;color:#9b805c;margin-top:18px}
+    .hidden{display:none!important}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(48,31,17,.48);display:grid;place-items:center;padding:20px;z-index:10}
+    .modal{width:min(100%,420px);background:#fffaf1;border:1px solid #d5bb85;border-radius:18px;padding:30px 24px;box-shadow:0 25px 70px #2d1b0d55;text-align:center}
+    .modal h2{font-family:"Playfair Display",serif;font-weight:500;color:#76542e;margin:0 0 8px}
+    .modal p{color:#806747;font-size:18px;margin:0 0 20px}
+    .name-input{width:100%;border:1px solid #d4bd91;border-radius:10px;padding:14px 15px;background:#fffdf8;color:#51351f;outline:none;font-size:17px}
+    .name-input:focus{border-color:#a77d3d;box-shadow:0 0 0 3px #c5a15b25}
+    .modal-actions{display:flex;gap:10px;margin-top:16px}
+    .secondary{border:1px solid #cdb783;background:transparent;color:#795b32;border-radius:999px;padding:12px 18px;cursor:pointer;flex:1}
+    .modal .primary{flex:1}
+    .error{min-height:20px;color:#a13d32;font-size:14px;margin-top:8px}
+    .card-screen{padding:28px 14px 44px}
+    .card-wrap{width:min(100%,560px);margin:0 auto}
+    .invitation{position:relative;overflow:hidden;background:linear-gradient(180deg,#fffdf7 0%,#fbf3e5 50%,#fffaf0 100%);border:1px solid #c6a66c;box-shadow:var(--shadow);padding:38px 28px 30px;text-align:center}
+    .invitation:before{content:"";position:absolute;inset:12px;border:1px solid #d8c18f;pointer-events:none}
+    .invitation:after{content:"";position:absolute;inset:18px;border:1px solid #eadfc8;pointer-events:none}
+    .card-flower{position:absolute;font-size:clamp(44px,11vw,70px);line-height:1;color:#c8a86d;opacity:.38;z-index:0}
+    .f1{top:15px;left:10px}.f2{top:15px;right:10px}.f3{bottom:12px;left:10px}.f4{bottom:12px;right:10px}
+    .arch{position:absolute;left:50%;top:30px;transform:translateX(-50%);width:78%;height:245px;border:2px solid rgba(194,157,91,.25);border-bottom:0;border-radius:180px 180px 0 0;pointer-events:none}
+    .card-content{position:relative;z-index:1}
+    .card-bismillah{font-size:27px;color:#6f4b25;margin:8px 0 16px}
+    .card-kicker{font-size:16px;line-height:1.4;color:#6e5030;margin:0 auto 14px;max-width:390px}
+    .script-name{font-family:"Great Vibes",cursive;font-size:clamp(39px,9vw,58px);line-height:1.12;color:#70421e;margin:8px 0}
+    .card-amp{font-family:"Great Vibes",cursive;font-size:38px;color:#b38a4c;margin:0}
+    .guest-line{margin:20px auto 8px;color:#73532e;font-size:19px}
+    .guest-name{font-family:"Playfair Display",serif;font-weight:600;color:#805b2e;border-bottom:1px solid #c6a66c;padding:0 5px 4px}
+    .message{font-size:19px;line-height:1.38;max-width:440px;margin:12px auto 20px;color:#60452d}
+    .card-date{font-family:"Playfair Display",serif;font-size:clamp(25px,6vw,34px);color:#80592d;margin:10px 0 14px}
+    .details{border-top:1px solid #d8c18f;border-bottom:1px solid #d8c18f;padding:14px 4px;margin:14px 0}
+    .detail{font-size:18px;line-height:1.4;margin:7px 0;color:#60452d}
+    .detail strong{color:#805b2e;font-weight:700}
+    .venue-label{font-family:"Playfair Display",serif;letter-spacing:2px;color:#98733b;font-size:14px;margin-top:15px}
+    .venue{font-size:20px;line-height:1.35;margin:7px 0 16px}
+    .dua{font-size:22px;color:#704b26;margin:15px 0 5px}
+    .dua-translation{font-size:15px;color:#826b4b}
+    .card-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0}
+    .card-actions button{font-family:"Playfair Display",serif;font-size:15px}
+    .footer-note{text-align:center;color:#8b7555;font-size:14px;margin:14px 0}
+    @media(max-width:420px){.welcome{padding:40px 22px}.invitation{padding:32px 20px 25px}.message{font-size:17px}.detail{font-size:16px}.venue{font-size:18px}}
+    @media print{body{background:white}.card-screen{padding:0}.card-wrap{width:100%}.invitation{box-shadow:none}}
+  </style>
+</head>
+<body>
+  <main id="welcomeScreen" class="screen">
+    <section class="welcome">
+      <span class="corner tl">❀</span><span class="corner tr">❀</span>
+      <span class="corner bl">❀</span><span class="corner br">❀</span>
+      <div class="welcome-content">
+        <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <div class="eyebrow">A celebration of love & blessings</div>
+        <h1>Faysal's<br>Wedding</h1>
+        <p class="amp">&</p>
+        <h1 style="font-size:clamp(27px,6vw,36px);margin-top:4px">Afsara Jahan Jarifa</h1>
+        <div class="date">15 January 2027</div>
+        <p class="intro">A beautiful new chapter begins. We would be honoured to celebrate this special day with you.</p>
+        <button class="primary" id="openInvitation">Open Invitation</button>
+        <div class="small-note">With the blessings of Allah</div>
+      </div>
+    </section>
+  </main>
+
+  <div id="nameModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <section class="modal">
+      <h2 id="modalTitle">You are invited!</h2>
+      <p>Please enter your name to view your invitation.</p>
+      <form id="guestForm">
+        <input id="guestNameInput" class="name-input" type="text" maxlength="60" placeholder="Enter your full name" autocomplete="name" required />
+        <div id="nameError" class="error" aria-live="polite"></div>
+        <div class="modal-actions">
+          <button type="button" class="secondary" id="cancelModal">Cancel</button>
+          <button type="submit" class="primary">Create Invitation</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <main id="cardScreen" class="card-screen hidden">
+    <div class="card-wrap">
+      <article id="invitationCard" class="invitation">
+        <span class="card-flower f1">❀</span><span class="card-flower f2">❀</span>
+        <span class="card-flower f3">❀</span><span class="card-flower f4">❀</span>
+        <div class="arch"></div>
+        <div class="card-content">
+          <div class="card-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+          <p class="card-kicker">With the blessings of Allah,<br>we are delighted to invite you to the Nikah ceremony of</p>
+          <div class="script-name">Faysal Ahmed Adnan</div>
+          <div class="card-amp">&</div>
+          <div class="script-name">Afsara Jahan Jarifa</div>
+          <p class="guest-line">Dear <span class="guest-name" id="guestNameOnCard">Guest Name</span>,</p>
+          <p class="message">We are beginning a beautiful new chapter of our lives, and we would love to share this special moment with you. Your presence and blessings would mean a lot to us.</p>
+          <div class="card-date">15 January 2027</div>
+          <div class="details">
+            <p class="detail"><strong>Groom's Party Departure:</strong><br>11:00 AM</p>
+            <p class="detail"><strong>Wedding Ceremony:</strong><br>After Arrival</p>
+          </div>
+          <div class="venue-label">VENUE</div>
+          <p class="venue">Bamongaw, Rajabari,<br>Sreepur, Gazipur, Bangladesh</p>
+          <div class="dua">بارك الله لهما وبارك عليهما وجمع بينهما في خير</div>
+          <div class="dua-translation">May Allah bless the couple and unite them in goodness.</div>
+        </div>
+      </article>
+      <div class="card-actions">
+        <button class="primary" id="downloadCard">Download Card</button>
+        <button class="secondary" id="shareCard">Share Invitation</button>
+        <button class="secondary" id="backHome">Back to Home</button>
+      </div>
+      <p class="footer-note">Made with love for Faysal & Afsara</p>
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script>
+    const welcomeScreen = document.getElementById('welcomeScreen');
+    const cardScreen = document.getElementById('cardScreen');
+    const nameModal = document.getElementById('nameModal');
+    const nameInput = document.getElementById('guestNameInput');
+    const guestForm = document.getElementById('guestForm');
+    const guestNameOnCard = document.getElementById('guestNameOnCard');
+
+    document.getElementById('openInvitation').addEventListener('click', () => {
+      nameModal.classList.remove('hidden');
+      setTimeout(() => nameInput.focus(), 50);
+    });
+    document.getElementById('cancelModal').addEventListener('click', () => nameModal.classList.add('hidden'));
+
+    function showCard(name) {
+      guestNameOnCard.textContent = name;
+      welcomeScreen.classList.add('hidden');
+      nameModal.classList.add('hidden');
+      cardScreen.classList.remove('hidden');
+      window.scrollTo({top: 0, behavior: 'smooth'});
+      const url = new URL(window.location.href);
+      url.searchParams.set('guest', name);
+      history.replaceState({}, '', url);
+    }
+
+    guestForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const name = nameInput.value.trim().replace(/\s+/g, ' ');
+      if (!name) {
+        document.getElementById('nameError').textContent = 'Please enter your name.';
+        return;
+      }
+      document.getElementById('nameError').textContent = '';
+      showCard(name);
+    });
+
+    document.getElementById('downloadCard').addEventListener('click', async () => {
+      const button = document.getElementById('downloadCard');
+      button.disabled = true;
+      button.textContent = 'Preparing...';
+      try {
+        if (!window.html2canvas) throw new Error('Card image library did not load. Please check your internet connection.');
+        const canvas = await html2canvas(document.getElementById('invitationCard'), {
+          scale: 2, backgroundColor: '#fffaf0', useCORS: true
+        });
+        const link = document.createElement('a');
+        const safeName = (guestNameOnCard.textContent || 'guest').replace(/[^a-z0-9-বাংলা-_ ]/gi, '').trim().replace(/\s+/g, '-');
+        link.download = `Faysal-Afsara-Invitation-${safeName || 'guest'}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      } catch (error) {
+        alert(error.message || 'Could not create the image. Please try again.');
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Download Card';
+      }
+    });
+
+    document.getElementById('shareCard').addEventListener('click', async () => {
+      const guest = guestNameOnCard.textContent;
+      const shareUrl = new URL(window.location.href);
+      shareUrl.searchParams.set('guest', guest);
+      const text = `You are invited to the wedding of Faysal Ahmed Adnan & Afsara Jahan Jarifa on 15 January 2027. View your invitation: ${shareUrl.toString()}`;
+      if (navigator.share) {
+        try { await navigator.share({title: 'Wedding Invitation', text, url: shareUrl.toString()}); }
+        catch (e) { /* user cancelled sharing */ }
+      } else {
+        try {
+          await navigator.clipboard.writeText(text);
+          alert('Invitation link and message copied. You can now share it on WhatsApp.');
+        } catch (e) {
+          prompt('Copy this invitation message:', text);
+        }
+      }
+    });
+
+    document.getElementById('backHome').addEventListener('click', () => {
+      cardScreen.classList.add('hidden');
+      welcomeScreen.classList.remove('hidden');
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    });
+
+    // If a guest name is supplied in the URL, generate their card directly.
+    const params = new URLSearchParams(window.location.search);
+    const invitedGuest = params.get('guest');
+    if (invitedGuest && invitedGuest.trim()) showCard(invitedGuest.trim().slice(0, 60));
+  </script>
+</body>
+</html>
