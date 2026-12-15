@@ -18,20 +18,34 @@
     body{margin:0;background:radial-gradient(circle at 50% 20%,#fffdf8,#f0e4ce 75%);color:var(--brown);font-family:"Cormorant Garamond",serif;min-height:100vh}
     button,input{font:inherit}
     .screen{min-height:100vh;display:grid;place-items:center;padding:24px}
-    .welcome{width:min(100%,520px);min-height:min(780px,calc(100vh - 48px));position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 28px;background:linear-gradient(145deg,rgba(255,252,244,.96),rgba(244,231,207,.94));border:1px solid #d6bd88;border-radius:10px;box-shadow:var(--shadow)}
-    .welcome:before,.welcome:after{content:"";position:absolute;inset:13px;border:1px solid rgba(184,145,76,.65);pointer-events:none}
-    .welcome:after{inset:20px;border-color:rgba(184,145,76,.22)}
-    .corner{position:absolute;font-size:clamp(48px,12vw,76px);color:#c6a66e;opacity:.58;line-height:1}
-    .tl{top:28px;left:24px}.tr{top:28px;right:24px}.bl{bottom:28px;left:24px}.br{bottom:28px;right:24px}
-    .welcome-content{position:relative;z-index:1}
-    .bismillah{font-size:27px;color:#805b2d;margin-bottom:30px}
-    .eyebrow{letter-spacing:3px;text-transform:uppercase;color:var(--gold-dark);font-size:13px}
-    h1{font-family:"Playfair Display",serif;font-weight:500;font-size:clamp(34px,8vw,48px);line-height:1.15;margin:16px 0;color:#75512d}
-    .amp{font-family:"Great Vibes",cursive;font-size:42px;color:var(--gold-dark);margin:0}
-    .date{font-family:"Playfair Display",serif;color:#98733b;font-size:20px;margin:24px 0 8px}
-    .intro{font-size:20px;line-height:1.45;color:#755b3c;max-width:360px;margin:14px auto 26px}
+    .welcome{width:min(100%,570px);min-height:min(820px,calc(100vh - 34px));position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:54px 30px;background:radial-gradient(ellipse at 50% 22%,rgba(255,255,255,.98),rgba(250,241,222,.97) 56%,rgba(231,211,173,.96));border:1px solid #c6a15e;border-radius:5px;box-shadow:0 24px 80px rgba(65,42,18,.22),inset 0 0 0 7px rgba(255,255,255,.45)}
+    .welcome:before,.welcome:after{content:"";position:absolute;inset:13px;border:1px solid rgba(184,145,76,.75);pointer-events:none}
+    .welcome:after{inset:21px;border-color:rgba(184,145,76,.3);background:linear-gradient(135deg,transparent 48%,rgba(197,161,91,.045) 50%,transparent 52%);pointer-events:none}
+    .corner{position:absolute;font-size:clamp(58px,13vw,92px);color:#b99455;opacity:.68;line-height:1;text-shadow:0 3px 12px rgba(146,112,59,.15)}
+    .tl{top:25px;left:22px}.tr{top:25px;right:22px}.bl{bottom:25px;left:22px}.br{bottom:25px;right:22px}
+    .welcome-content{position:relative;z-index:1;max-width:440px}
+    .bismillah{font-size:29px;color:#805b2d;margin-bottom:24px;text-shadow:0 1px 0 #fff}
+    .eyebrow{letter-spacing:3.5px;text-transform:uppercase;color:#98733b;font-size:12px;font-weight:600}
+    h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-style:italic;font-size:clamp(42px,9vw,60px);line-height:.98;margin:18px 0 8px;color:#69451f;text-shadow:0 2px 0 rgba(255,255,255,.9),0 5px 18px rgba(128,91,45,.12)}
+    .amp{font-family:"Great Vibes",cursive;font-size:52px;color:#b18a49;margin:2px 0;text-shadow:0 2px 8px rgba(177,138,73,.18)}
+    .date{font-family:"Playfair Display",serif;color:#8e682f;font-size:21px;letter-spacing:1px;margin:25px 0 8px}
+    .intro{font-size:20px;line-height:1.4;color:#705638;max-width:360px;margin:14px auto 27px}
+    .curtain-stage{position:fixed;inset:0;z-index:30;pointer-events:none;display:flex;overflow:hidden}
+    .curtain{position:relative;width:50%;height:100%;background:linear-gradient(90deg,#32151b 0%,#632c32 16%,#8a4146 34%,#57242b 56%,#35171d 78%,#241116 100%);box-shadow:inset -18px 0 28px rgba(0,0,0,.28),inset 12px 0 22px rgba(255,220,170,.08);transform:translateX(0);animation:curtainOpen 2.5s cubic-bezier(.77,0,.18,1) 0.45s forwards}
+    .curtain.right{transform:scaleX(-1);animation-name:curtainOpenRight}
+    .curtain:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,224,177,.08) 0 3px,transparent 7px 24px,rgba(0,0,0,.13) 30px 38px);opacity:.9}
+    .curtain:after{content:"";position:absolute;top:0;bottom:0;right:8%;width:3px;background:linear-gradient(transparent,#d9b66d 18%,#f2d99d 50%,#b58b48 82%,transparent);box-shadow:0 0 18px rgba(231,194,117,.55)}
+    @keyframes curtainOpen{to{transform:translateX(-103%)}}
+    @keyframes curtainOpenRight{to{transform:scaleX(-1) translateX(-103%)}}
+    .curtain-tie{position:absolute;right:9%;top:48%;width:28px;height:76px;border:2px solid #d6b36c;border-radius:50%;opacity:.85;filter:drop-shadow(0 0 8px #d6b36c)}
+    .curtain-tie:after{content:"";position:absolute;left:9px;top:65px;width:10px;height:35px;background:#c49a50;clip-path:polygon(50% 0,100% 100%,50% 78%,0 100%)}
+    .curtain.right .curtain-tie{right:auto;left:9%}
+    @media(prefers-reduced-motion:reduce){.curtain{animation-duration:.01ms;animation-delay:0ms}}
     .primary{border:0;border-radius:999px;padding:14px 30px;background:linear-gradient(135deg,#d9bd7d,#a77d3d);color:#fffdf8;box-shadow:0 8px 20px #a77d3d44;cursor:pointer;font-family:"Playfair Display",serif;font-size:16px;transition:.2s}
-    .primary:hover{transform:translateY(-2px);filter:brightness(1.04)}
+        .primary{position:relative;overflow:hidden;background:linear-gradient(120deg,#8f682f,#d7b66e 45%,#a77d3d);border:1px solid rgba(255,245,218,.7);box-shadow:0 9px 24px rgba(139,99,42,.28),inset 0 1px 0 rgba(255,255,255,.45);letter-spacing:.3px}
+    .primary:before{content:"";position:absolute;top:-50%;left:-45%;width:30%;height:200%;transform:rotate(25deg);background:rgba(255,255,255,.28);transition:left .7s ease}
+    .primary:hover:before{left:130%}
+    .primary:hover{transform:translateY(-2px);filter:brightness(1.06)}
     .small-note{font-size:14px;color:#9b805c;margin-top:18px}
     .hidden{display:none!important}
     .modal-backdrop{position:fixed;inset:0;background:rgba(48,31,17,.48);display:grid;place-items:center;padding:20px;z-index:10}
@@ -55,9 +69,9 @@
       color:#594027;text-align:center}
     .card-bismillah{font-size:clamp(17px,3.2vw,23px);color:#65451f;margin:0 0 9px;line-height:1.25}
     .card-kicker{font-size:clamp(11px,2vw,14px);line-height:1.28;color:#66513b;margin:0 auto 9px;max-width:100%}
-    .couple-names{font-family:"Playfair Display",serif;font-weight:600;letter-spacing:.1px;
-      color:#5a351d;font-size:clamp(21px,4.6vw,31px);line-height:1.15;margin:4px auto;
-      overflow-wrap:anywhere;text-shadow:0 1px 0 rgba(255,255,255,.85)}
+        .couple-names{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:700;letter-spacing:.25px;
+      color:#573317;font-size:clamp(25px,5.1vw,35px);line-height:1.08;margin:4px auto;
+      overflow-wrap:anywhere;text-shadow:0 1px 0 rgba(255,255,255,.95),0 2px 5px rgba(126,87,39,.13)}
     .card-amp{font-family:"Cormorant Garamond",serif;font-size:clamp(19px,3.4vw,25px);
       font-weight:600;color:#a77e3d;line-height:1;margin:1px 0}
     .guest-line{margin:9px auto 4px;color:#62472d;font-size:clamp(13px,2.2vw,16px)}
@@ -106,6 +120,11 @@
       </div>
     </section>
   </main>
+
+  <div class="curtain-stage" aria-hidden="true">
+    <div class="curtain left"><span class="curtain-tie"></span></div>
+    <div class="curtain right"><span class="curtain-tie"></span></div>
+  </div>
 
   <div id="nameModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <section class="modal">
